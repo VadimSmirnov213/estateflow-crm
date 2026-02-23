@@ -1,6 +1,3 @@
-"""
-Доменная модель: Объект недвижимости (квартира/дом).
-"""
 from django.db import models
 
 from apps.core.models import TimestampedModel
@@ -12,8 +9,6 @@ class PropertyType(models.TextChoices):
 
 
 class Property(TimestampedModel):
-    """Объект недвижимости."""
-
     title = models.CharField("название", max_length=255)
     property_type = models.CharField(
         "тип",

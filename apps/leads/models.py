@@ -1,14 +1,9 @@
-"""
-Доменная модель: Лид (кто оставил заявку).
-"""
 from django.db import models
 
 from apps.core.models import TimestampedModel
 
 
 class Lead(TimestampedModel):
-    """Лид — заявка от потенциального клиента."""
-
     name = models.CharField("имя", max_length=255)
     phone = models.CharField("телефон", max_length=32)
     email = models.EmailField("email", blank=True)

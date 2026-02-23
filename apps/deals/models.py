@@ -1,7 +1,3 @@
-"""
-Доменная модель: привязка лида к объекту со статусом.
-Статусы: просмотр, назначен, сделка.
-"""
 from django.db import models
 
 from apps.core.models import TimestampedModel
@@ -16,8 +12,6 @@ class DealStatus(models.TextChoices):
 
 
 class Deal(TimestampedModel):
-    """Связь лида с объектом недвижимости и статус взаимодействия."""
-
     lead = models.ForeignKey(Lead, on_delete=models.CASCADE, related_name="deals", verbose_name="лид")
     property = models.ForeignKey(
         Property,

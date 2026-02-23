@@ -1,14 +1,9 @@
-"""
-Слой бизнес-логики: операции с лидами.
-Используется из views, чтобы не дублировать логику.
-"""
 from django.db import transaction
 
 from apps.leads.models import Lead
 
 
 def create_lead(*, name: str, phone: str, email: str = "", source: str = "", notes: str = "") -> Lead:
-    """Создание лида с валидацией на уровне сервиса."""
     with transaction.atomic():
         return Lead.objects.create(
             name=name.strip(),
@@ -28,7 +23,6 @@ def update_lead(
     source: str = None,
     notes: str = None,
 ) -> Lead:
-    """Обновление лида."""
     if name is not None:
         lead.name = name.strip()
     if phone is not None:

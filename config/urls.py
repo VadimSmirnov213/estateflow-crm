@@ -1,7 +1,3 @@
-"""
-Root URL configuration.
-Presentation layer: routes to app namespaces.
-"""
 from django.contrib import admin
 from django.urls import path, include
 

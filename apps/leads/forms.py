@@ -1,13 +1,8 @@
-"""
-Формы (Presentation/Validation layer).
-"""
 from django import forms
 from apps.leads.models import Lead
 
 
 class LeadForm(forms.ModelForm):
-    """Форма создания/редактирования лида."""
-
     class Meta:
         model = Lead
         fields = ("name", "phone", "email", "source", "notes")

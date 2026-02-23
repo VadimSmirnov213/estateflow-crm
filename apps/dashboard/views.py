@@ -1,6 +1,3 @@
-"""
-Дашборд: сводка по лидам и объектам в работе.
-"""
 from django.views.generic import TemplateView
 from django.db.models import Count
 
@@ -18,7 +15,6 @@ class DashboardView(TemplateView):
         context["property_count"] = Property.objects.count()
         context["property_active_count"] = Property.objects.filter(is_active=True).count()
         context["deal_count"] = Deal.objects.count()
-        # По статусам сделок
         context["deals_by_status"] = (
             Deal.objects.values("status")
             .annotate(count=Count("id"))

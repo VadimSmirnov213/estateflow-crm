@@ -1,7 +1,3 @@
-"""
-Django settings for EstateFlow CRM.
-Layered architecture: config → apps (core, leads, properties, deals, dashboard).
-"""
 import os
 from pathlib import Path
 

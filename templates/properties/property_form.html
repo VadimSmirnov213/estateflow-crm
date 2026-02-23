@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Редактировать объект{% else %}Новый объект{% endif %} — EstateFlow CRM{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'properties:list' %}">Объекты</a></li>
+        <li class="breadcrumb-item active">{% if object %}Редактирование{% else %}Новый объект{% endif %}</li>
+    </ol>
+</nav>
+
+<h1 class="h4 mb-4">{% if object %}Редактировать объект{% else %}Новый объект{% endif %}</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post" action="">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="mb-3">
+                {% if field.name == 'is_active' %}
+                <div class="form-check">
+                    {{ field }}
+                    <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                </div>
+                {% else %}
+                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% endif %}
+                {% if field.errors %}<div class="invalid-feedback d-block">{{ field.errors.0 }}</div>{% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a href="{% url 'properties:list' %}" class="btn btn-outline-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

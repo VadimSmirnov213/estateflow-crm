@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ property_obj.title }} — Объекты{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'properties:list' %}">Объекты</a></li>
+        <li class="breadcrumb-item active">{{ property_obj.title }}</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h4 mb-0">{{ property_obj.title }}</h1>
+    <div>
+        <a href="{% url 'properties:edit' property_obj.pk %}" class="btn btn-outline-primary">Изменить</a>
+        <a href="{% url 'properties:delete' property_obj.pk %}" class="btn btn-outline-danger">Удалить</a>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">Параметры</div>
+    <div class="card-body">
+        <p class="mb-1"><strong>Тип:</strong> {{ property_obj.get_property_type_display }}</p>
+        <p class="mb-1"><strong>Адрес:</strong> {{ property_obj.address }}</p>
+        <p class="mb-1"><strong>Цена:</strong> {% if property_obj.price %}{{ property_obj.price|floatformat:0 }} ₽{% else %}—{% endif %}</p>
+        <p class="mb-1"><strong>Площадь:</strong> {% if property_obj.area_sqm %}{{ property_obj.area_sqm }} м²{% else %}—{% endif %}</p>
+        <p class="mb-0"><strong>В работе:</strong> {% if property_obj.is_active %}Да{% else %}Нет{% endif %}</p>
+    </div>
+</div>
+
+{% if property_obj.notes %}
+<div class="card mb-4">
+    <div class="card-header">Заметки</div>
+    <div class="card-body">{{ property_obj.notes|linebreaks }}</div>
+</div>
+{% endif %}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        Лиды по этому объекту
+        <a href="{% url 'deals:create' %}?property={{ property_obj.pk }}" class="btn btn-sm btn-primary">Добавить привязку</a>
+    </div>
+    <ul class="list-group list-group-flush">
+        {% for deal in property_obj.deals.all %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a href="{% url 'deals:detail' deal.pk %}">{{ deal.lead.name }}</a>
+            <span class="badge bg-secondary">{{ deal.get_status_display }}</span>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">Нет привязок</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<p class="text-muted small mt-3">Создан: {{ property_obj.created_at|date:"d.m.Y H:i" }}</p>
+{% endblock %}

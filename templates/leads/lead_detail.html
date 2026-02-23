@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ lead.name }} — Лиды{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'leads:list' %}">Лиды</a></li>
+        <li class="breadcrumb-item active">{{ lead.name }}</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h4 mb-0">{{ lead.name }}</h1>
+    <div>
+        <a href="{% url 'leads:edit' lead.pk %}" class="btn btn-outline-primary">Изменить</a>
+        <a href="{% url 'leads:delete' lead.pk %}" class="btn btn-outline-danger">Удалить</a>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">Контакт</div>
+    <div class="card-body">
+        <p class="mb-1"><strong>Телефон:</strong> {{ lead.phone }}</p>
+        <p class="mb-1"><strong>Email:</strong> {{ lead.email|default:"—" }}</p>
+        <p class="mb-0"><strong>Источник:</strong> {{ lead.source|default:"—" }}</p>
+    </div>
+</div>
+
+{% if lead.notes %}
+<div class="card mb-4">
+    <div class="card-header">Заметки</div>
+    <div class="card-body">{{ lead.notes|linebreaks }}</div>
+</div>
+{% endif %}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        Привязки к объектам
+        <a href="{% url 'deals:create' %}?lead={{ lead.pk }}" class="btn btn-sm btn-primary">Добавить привязку</a>
+    </div>
+    <ul class="list-group list-group-flush">
+        {% for deal in lead.deals.all %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a href="{% url 'deals:detail' deal.pk %}">{{ deal.property.title }}</a>
+            <span class="badge bg-secondary">{{ deal.get_status_display }}</span>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">Нет привязок</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<p class="text-muted small mt-3">Создан: {{ lead.created_at|date:"d.m.Y H:i" }}, обновлён: {{ lead.updated_at|date:"d.m.Y H:i" }}</p>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Привязка {{ deal.lead.name }} — {{ deal.property.title }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'deals:list' %}">Привязки</a></li>
+        <li class="breadcrumb-item active">{{ deal.lead.name }} — {{ deal.property.title }}</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h4 mb-0">{{ deal.lead.name }} ↔ {{ deal.property.title }}</h1>
+    <div>
+        <a href="{% url 'deals:edit' deal.pk %}" class="btn btn-outline-primary">Изменить</a>
+        <a href="{% url 'deals:delete' deal.pk %}" class="btn btn-outline-danger">Удалить</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">Лид</div>
+            <div class="card-body">
+                <p class="mb-1"><a href="{% url 'leads:detail' deal.lead_id %}">{{ deal.lead.name }}</a></p>
+                <p class="mb-0 text-muted small">{{ deal.lead.phone }}{% if deal.lead.email %} · {{ deal.lead.email }}{% endif %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">Объект</div>
+            <div class="card-body">
+                <p class="mb-1"><a href="{% url 'properties:detail' deal.property_id %}">{{ deal.property.title }}</a></p>
+                <p class="mb-0 text-muted small">{{ deal.property.get_property_type_display }} · {{ deal.property.address }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">Статус</div>
+    <div class="card-body">
+        <span class="badge bg-primary fs-6">{{ deal.get_status_display }}</span>
+    </div>
+</div>
+
+{% if deal.notes %}
+<div class="card mb-4">
+    <div class="card-header">Заметки</div>
+    <div class="card-body">{{ deal.notes|linebreaks }}</div>
+</div>
+{% endif %}
+
+<p class="text-muted small">Создано: {{ deal.created_at|date:"d.m.Y H:i" }}, обновлено: {{ deal.updated_at|date:"d.m.Y H:i" }}</p>
+{% endblock %}

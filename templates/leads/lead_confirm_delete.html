@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Удалить лида — EstateFlow CRM{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="h5">Удалить лида?</h2>
+        <p>Лид «{{ lead.name }}» ({{ lead.phone }}) будет удалён. Привязки к объектам тоже удалятся.</p>
+        <form method="post" action="">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Удалить</button>
+            <a href="{% url 'leads:detail' lead.pk %}" class="btn btn-outline-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
